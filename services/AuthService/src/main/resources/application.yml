@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: AuthService
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth_db
+    username: auth_user
+    password: auth_pass
+    driver-class-name: org.postgresql.Driver  # optional but explicit
+
+  jpa:
+    hibernate:
+      ddl-auto: validate     # dev only
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8081
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
+
+jwt:
+  secret: "change-this-to-a-long-random-secret-key-at-least-64-chars-long"
+  expiration-seconds: 3600
